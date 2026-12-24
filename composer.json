@@ -1,0 +1,14 @@
+{
+    "name": "reckless/r3-site-health-wp",
+    "description": "Read-only WordPress site report that the R3 server agent runs on demand through WP-CLI (counts and IDs only).",
+    "type": "wordpress-muplugin",
+    "license": "proprietary",
+    "require": {
+        "php": ">=7.4",
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "archive": {
+        "exclude": ["/tests"]
+    },
+    "minimum-stability": "stable"
+}
