@@ -1,0 +1,26 @@
+# A throwaway WordPress for the integration tests. No ports are published.
+services:
+  db:
+    image: ${R3_TEST_DB_IMAGE:-mariadb:10.11}
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MARIADB_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wordpress
+    tmpfs:
+      - /var/lib/mysql
+
+  wp:
+    image: ${R3_TEST_WP_IMAGE:-wordpress:cli-php8.3}
+    user: "33:33"
+    depends_on:
+      - db
+    environment:
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    working_dir: /var/www/html
+    entrypoint: ["sleep", "infinity"]
+    volumes:
+      - ..:/repo:ro
+    tmpfs:
+      - /var/www/html:uid=33,gid=33
+      - /tmp
