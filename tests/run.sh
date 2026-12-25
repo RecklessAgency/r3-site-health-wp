@@ -25,8 +25,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-if [ -n "${R3_TEST_REUSE:-}" ] && wp core version >/dev/null 2>&1; then
+if [ -n "${R3_TEST_REUSE:-}" ] && compose exec -T wp test -f wp-config.php >/dev/null 2>&1; then
 	echo "Reusing the running containers with an empty database"
+	# The multisite test converts the site and edits wp-config.php; undo that first.
+	compose exec -T wp sed -i "/WP_ALLOW_MULTISITE\\|'MULTISITE'\\|SUBDOMAIN_INSTALL\\|DOMAIN_CURRENT_SITE\\|PATH_CURRENT_SITE\\|SITE_ID_CURRENT_SITE\\|BLOG_ID_CURRENT_SITE/d" wp-config.php
 	wp db reset --yes --quiet
 else
 	compose down --volumes --remove-orphans >/dev/null 2>&1 || true
